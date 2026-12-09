@@ -1,0 +1,73 @@
+
+import random
+
+# List of words
+words = ["apple", "mango", "grapes", "orange",
+         "banana", "school", "flower", "python"]
+
+# Select a random word
+hidden_word = random.choice(words)
+
+# Game variables
+used_letters = ""
+wrong_guesses = 0
+max_wrong = 6
+
+print("===== WORDHANG GAME =====")
+print("Guess the hidden word!")
+print("You have 6 wrong guesses.")
+
+# Main game loop
+while wrong_guesses < max_wrong:
+
+    # Display the hidden word
+    display = ""
+
+    for i in range(len(hidden_word)):
+
+        if hidden_word[i] in used_letters or (wrong_guesses >= 4 and i == 0):
+            display = display + hidden_word[i] + " "
+        else:
+            display = display + "_ "
+
+    print("\nWord:", display)
+    print("Used letters:", used_letters)
+    print("Wrong guesses:", wrong_guesses)
+    print("Chances left:", max_wrong - wrong_guesses)
+
+    # Check if the word is complete
+    if all(letter in used_letters for letter in hidden_word):
+        print("\nCongratulations! You won!")
+        break
+
+    # Take user input
+    guess = input("\nEnter one letter: ").lower()
+
+    # Validate input
+    if len(guess) != 1 or guess < 'a' or guess > 'z':
+        print("Invalid input! Enter only one letter.")
+        continue
+
+    # Check repeated letter
+    if guess in used_letters:
+        print("Warning! You already guessed this letter.")
+        continue
+
+    # Store guessed letter
+    used_letters = used_letters + guess
+
+    # Check correct or wrong guess
+    if guess in hidden_word:
+        print("Correct guess!")
+    else:
+        wrong_guesses = wrong_guesses + 1
+        print("Wrong guess!")
+
+# Final result
+print("\n===== GAME OVER =====")
+print("The hidden word was:", hidden_word)
+
+if all(letter in used_letters for letter in hidden_word):
+    print("You WIN!")
+else:
+    print("You LOSE! Better luck next time.")
